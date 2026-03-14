@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zakat Calculator (Bangladesh)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef2f0;
+            --card: #ffffff;
+            --text: #1f2d3a;
+            --muted: #56626f;
+            --accent: #6f9d86;
+            --accent-2: #89b39a;
+            --border: #d7e2dd;
+            --shadow: 0 16px 50px rgba(27, 49, 44, 0.08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Manrope', 'Segoe UI', sans-serif;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(111, 157, 134, 0.18), transparent 32%),
+                radial-gradient(circle at 88% 10%, rgba(137, 179, 154, 0.16), transparent 28%),
+                #eef2f0;
+            color: var(--text);
+        }
+
+        .page {
+            max-width: 840px;
+            margin: 56px auto 72px;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #d5e6dc;
+            background: #e9f3ee;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 12px 0 6px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .lede {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px 16px;
+            margin: 8px 0 6px;
+        }
+
+        form p {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #f8fbfb;
+            color: var(--text);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        input::placeholder {
+            color: var(--muted);
+            opacity: 0.8;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #f5fbf7;
+            box-shadow: 0 0 0 4px rgba(93, 145, 123, 0.18);
+        }
+
+        button {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #0f1d16;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2));
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(81, 129, 112, 0.15);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 40px rgba(81, 129, 112, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 22px rgba(81, 129, 112, 0.18);
+        }
+
+        button:focus-visible {
+            outline: 3px solid rgba(93, 145, 123, 0.3);
+            outline-offset: 2px;
+        }
+
+        .hint {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .result {
+            margin-top: 20px;
+            display: grid;
+            gap: 10px;
+            background: #f6fbf7;
+            border: 1px solid #d6e9dc;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #f0f5f3;
+        }
+
+        .status .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .status strong {
+            display: block;
+        }
+
+        .status-copy {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status.due {
+            border-color: #c5dfd2;
+            background: #e9f4ee;
+            color: #1f3b2f;
+        }
+
+        .status.due .dot {
+            background: #4f9b75;
+        }
+
+        .status.nodue {
+            border-color: #dfe5e3;
+            background: #f7f8f8;
+            color: #3b4553;
+        }
+
+        .status.nodue .dot {
+            background: #a6afb7;
+        }
+
+        .pill {
+            margin-left: auto;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #d7ecdf;
+            color: #1f3b2f;
+            font-weight: 700;
+            border: 1px solid #c5dfd2;
+            white-space: nowrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            width: fit-content;
+            border-radius: 999px;
+            background: #e1f0e6;
+            color: #2c4b3b;
+            font-weight: 600;
+            border: 1px solid #cde2d4;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .stat strong {
+            font-size: 15px;
+            letter-spacing: 0.01em;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(111, 157, 134, 0.12), rgba(137, 179, 154, 0.16));
+            border-color: #c1d9cb;
+        }
+
+        @media (max-width: 540px) {
+            .page { margin: 32px auto 52px; }
+            .card { padding: 18px; }
+            form { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <h1>Indeed, those who believe and do righteous deeds and establish prayer and give zakah will have their reward with their Lord, and there will be no fear concerning them, nor will they grieve.</h1>
+            <span class="eyebrow">Bangladesh - Zakat rate 2.5 percent</span>
+            <h3>Zakat Calculator</h3>
+            <p class="lede">A gentle interface to estimate your zakat with the current gold-based nisab.</p>
+        </header>
+
+        <section class="card">
+            <form method="get" action="{% url 'zakat_calculator' %}#results" novalidate>
+                <input type="hidden" name="submitted" value="1">
+                {{ form.as_p }}
+                <button type="submit">Calculate Zakat</button>
+            </form>
+            <p class="hint">Using gold price of {{ gold_price|floatformat:2 }} BDT/gram to compute the nisab (87.48 g).</p>
+        </section>
+
+        {% if result_ready %}
+            <section class="card result" id="results">
+                <div class="badge">Calculation Result</div>
+
+                {% if calculation_error %}
+                    <div class="status nodue">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>We could not calculate</strong>
+                            <div class="status-copy">{{ calculation_error }}</div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="status {% if is_due %}due{% else %}nodue{% endif %}">
+                        <span class="dot"></span>
+                        <div>
+                            <strong>{% if is_due %}Zakat is due{% else %}No zakat due{% endif %}</strong>
+                            <div class="status-copy">
+                                {% if is_due %}
+                                    You meet or exceed the nisab threshold.
+                                {% else %}
+                                    Your total wealth is below the nisab threshold ({{ nisab|floatformat:2 }} BDT).
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if is_due %}
+                            <div class="pill">Payable: {{ zakat|floatformat:2 }} BDT</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="stat">
+                        <span>Gold in grams</span>
+                        <strong>{{ gold_in_gram|floatformat:2 }} g</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Gold value</span>
+                        <strong>{{ gold_value|floatformat:2 }} BDT</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Total wealth</span>
+                        <strong>{{ total|floatformat:2 }} BDT</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Nisab threshold</span>
+                        <strong>{{ nisab|floatformat:2 }} BDT</strong>
+                    </div>
+                    {% if is_due %}
+                        <div class="stat highlight">
+                            <span>Zakat due (2.5%)</span>
+                            <strong>{{ zakat|floatformat:2 }} BDT</strong>
+                        </div>
+                    {% endif %}
+                {% endif %}
+
+                <p class="hint">If total wealth is below the nisab, zakat remains 0. Debts are already subtracted.</p>
+            </section>
+        {% else %}
+            <section class="card result" id="results">
+                <div class="badge">Calculation Result</div>
+                <div class="status nodue">
+                    <span class="dot"></span>
+                    <div>
+                        <strong>No calculation yet</strong>
+                        <div class="status-copy">Enter values above and press Calculate Zakat.</div>
+                    </div>
+                </div>
+                <p class="hint">If total wealth is below the nisab, zakat remains 0. Debts are already subtracted.</p>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
